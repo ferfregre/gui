@@ -14,7 +14,6 @@ public final class ClickGuiScreen extends Screen {
     private static final int ROW_HEIGHT = 22;
     private static final int ACCENT = 0xFFB9F36A;
     private static final int PANEL = 0xF014171B;
-    private static final int PANEL_INNER = 0xFF1B1F24;
     private static final int MUTED = 0xFF818B96;
 
     private String search = "";
@@ -55,9 +54,12 @@ public final class ClickGuiScreen extends Screen {
         context.drawTextWithShadow(textRenderer, Text.literal("LOYA"), x + 19, y + 11, 0xFFFFFFFF);
         context.drawTextWithShadow(textRenderer, Text.literal("CLIENT"), x + 58, y + 11, MUTED);
         String status = ModuleManager.enabledCount() + " ENABLED";
-        int statusWidth = textRenderer.getWidth(status);
-        context.drawTextWithShadow(textRenderer, Text.literal(status),
-                x + totalWidth - statusWidth - 12, y + 11, ACCENT);
+        context.drawTextWithShadow(textRenderer, Text.literal(status), x + totalWidth - 212, y + 11, ACCENT);
+        int searchX = x + totalWidth - 112;
+        rounded(context, searchX, y + 5, 104, 22, 5, 0xFF252B31);
+        String query = search.isEmpty() ? "Search  (Ctrl+F)" : search;
+        int queryColor = search.isEmpty() ? MUTED : 0xFFE7EBEF;
+        context.drawTextWithShadow(textRenderer, Text.literal(query), searchX + 7, y + 12, queryColor);
     }
 
     private void drawPanel(DrawContext context, ModuleManager.Category category,
@@ -113,6 +115,12 @@ public final class ClickGuiScreen extends Screen {
                     + (ModuleManager.Category.values().length - 1) * PANEL_GAP;
             int left = (width - totalWidth) / 2;
             int top = Math.max(28, (height - 310) / 2);
+            int searchX = left + totalWidth - 112;
+            if (mouseX >= searchX && mouseX <= searchX + 104
+                    && mouseY >= top - 37 && mouseY <= top - 15) {
+                typingSearch = true;
+                return true;
+            }
 
             for (int i = 0; i < ModuleManager.Category.values().length; i++) {
                 ModuleManager.Category category = ModuleManager.Category.values()[i];
