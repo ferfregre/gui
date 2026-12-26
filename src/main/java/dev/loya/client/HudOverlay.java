@@ -25,7 +25,7 @@ public final class HudOverlay {
         context.drawTextWithShadow(client.textRenderer, Text.literal("LOYA"), x + 16, y + 8, 0xFFFFFFFF);
         context.drawTextWithShadow(client.textRenderer, Text.literal("1.21.11"), x + 16, y + 21, 0xFF9AA4AE);
 
-        String fps = MinecraftClient.getCurrentFps() + " FPS";
+        String fps = client.getCurrentFps() + " FPS";
         int fpsWidth = client.textRenderer.getWidth(fps);
         panel(context, x, y + 48, fpsWidth + 18, 20);
         context.drawTextWithShadow(client.textRenderer, Text.literal(fps), x + 9, y + 54, ACCENT);
