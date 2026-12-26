@@ -10,6 +10,7 @@ import org.lwjgl.glfw.GLFW;
 public final class LoyaClient implements ClientModInitializer {
     public static final String MOD_ID = "loya";
     private static KeyBinding openClickGui;
+    private static KeyBinding toggleHud;
 
     @Override
     public void onInitializeClient() {
@@ -19,12 +20,21 @@ public final class LoyaClient implements ClientModInitializer {
                 GLFW.GLFW_KEY_RIGHT_SHIFT,
                 "category.loya"
         ));
+        toggleHud = KeyBindingHelper.registerKeyBinding(new KeyBinding(
+                "key.loya.toggle_hud",
+                InputUtil.Type.KEYSYM,
+                GLFW.GLFW_KEY_F8,
+                "category.loya"
+        ));
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (openClickGui.wasPressed()) {
                 if (client.currentScreen == null) {
                     client.setScreen(new ClickGuiScreen());
                 }
+            }
+            while (toggleHud.wasPressed()) {
+                HudOverlay.toggle();
             }
         });
 
