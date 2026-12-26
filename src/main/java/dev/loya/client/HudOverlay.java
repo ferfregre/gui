@@ -9,14 +9,19 @@ import net.minecraft.util.Identifier;
 public final class HudOverlay {
     private static final int ACCENT = 0xFFB9F36A;
     private static final int BACKGROUND = 0xB914171B;
+    private static boolean visible = true;
 
     public static void register() {
         HudElementRegistry.addLast(Identifier.of(LoyaClient.MOD_ID, "hud"), HudOverlay::render);
     }
 
+    public static void toggle() {
+        visible = !visible;
+    }
+
     private static void render(DrawContext context, net.minecraft.client.render.RenderTickCounter tickCounter) {
         MinecraftClient client = MinecraftClient.getInstance();
-        if (client.player == null || client.options.hudHidden) return;
+        if (!visible || client.player == null || client.options.hudHidden) return;
 
         int x = 8;
         int y = 8;
