@@ -1,19 +1,20 @@
 package dev.loya.client;
 
-import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
+import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.text.Text;
+import net.minecraft.util.Identifier;
 
 public final class HudOverlay {
     private static final int ACCENT = 0xFFB9F36A;
     private static final int BACKGROUND = 0xB914171B;
 
     public static void register() {
-        HudRenderCallback.EVENT.register((context, tickCounter) -> render(context));
+        HudElementRegistry.addLast(Identifier.of(LoyaClient.MOD_ID, "hud"), HudOverlay::render);
     }
 
-    private static void render(DrawContext context) {
+    private static void render(DrawContext context, net.minecraft.client.render.RenderTickCounter tickCounter) {
         MinecraftClient client = MinecraftClient.getInstance();
         if (client.player == null || client.options.hudHidden) return;
 
@@ -24,7 +25,7 @@ public final class HudOverlay {
         context.drawTextWithShadow(client.textRenderer, Text.literal("LOYA"), x + 16, y + 8, 0xFFFFFFFF);
         context.drawTextWithShadow(client.textRenderer, Text.literal("1.21.11"), x + 16, y + 21, 0xFF9AA4AE);
 
-        String fps = client.getCurrentFps() + " FPS";
+        String fps = MinecraftClient.getCurrentFps() + " FPS";
         int fpsWidth = client.textRenderer.getWidth(fps);
         panel(context, x, y + 48, fpsWidth + 18, 20);
         context.drawTextWithShadow(client.textRenderer, Text.literal(fps), x + 9, y + 54, ACCENT);
